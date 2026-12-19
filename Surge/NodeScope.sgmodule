@@ -1,0 +1,20 @@
+#!name=NodeScope
+#!desc=HTTPS 云端脚本。先刷新运行状态确认 JS 加载；支持节点协议、HTTP Ping、上下行测速及递归策略组排行。
+#!category=网络工具
+#!author=NodeScope
+#!version=1.1.0
+#!system=ios
+#!arguments=Target:Proxy,PingCount:5,DownloadMB:10,UploadMB:2,RankLimit:8
+#!arguments-desc=Target=准确的策略组或节点名（默认 Proxy）；AUTO 仅在唯一可识别选择组或全局代理模式下自动选择。外部节点可用 策略组::节点名。PingCount=3～10；下载1～20MB；上传0～5MB；排行1～12个；仅手动执行测速。
+
+[Script]
+NodeScopeStatus = type=generic,timeout=15,script-path=https://raw.githubusercontent.com/ayoaak/QuanX/refs/heads/main/Surge/NodeScope.js?v=1.1.0,script-update-interval=300,argument="status|{{{PingCount}}}|{{{DownloadMB}}}|{{{UploadMB}}}|{{{RankLimit}}}|{{{Target}}}"
+NodeScopeInfo = type=generic,timeout=75,script-path=https://raw.githubusercontent.com/ayoaak/QuanX/refs/heads/main/Surge/NodeScope.js?v=1.1.0,script-update-interval=300,argument="info|{{{PingCount}}}|{{{DownloadMB}}}|{{{UploadMB}}}|{{{RankLimit}}}|{{{Target}}}"
+NodeScopeSpeed = type=generic,timeout=100,script-path=https://raw.githubusercontent.com/ayoaak/QuanX/refs/heads/main/Surge/NodeScope.js?v=1.1.0,script-update-interval=300,argument="speed|{{{PingCount}}}|{{{DownloadMB}}}|{{{UploadMB}}}|{{{RankLimit}}}|{{{Target}}}"
+NodeScopeRank = type=generic,timeout=100,script-path=https://raw.githubusercontent.com/ayoaak/QuanX/refs/heads/main/Surge/NodeScope.js?v=1.1.0,script-update-interval=300,argument="rank|{{{PingCount}}}|{{{DownloadMB}}}|{{{UploadMB}}}|{{{RankLimit}}}|{{{Target}}}"
+
+[Panel]
+NodeScopeStatus = title="NodeScope 1.1.0 · 运行状态",content="请先点击刷新。成功后显示云端脚本版本、Surge API 状态。",style=info,script-name=NodeScopeStatus
+NodeScopeInfo = title="NodeScope · 节点详情",content="点击刷新查询协议、入口、出口及 HTTP 延迟。",style=info,script-name=NodeScopeInfo
+NodeScopeSpeed = title="Speed Test · 节点测速",content="手动刷新开始测速。默认下载10 MB + 上传2 MB。",style=info,script-name=NodeScopeSpeed
+NodeScopeRank = title="节点延迟排行",content="手动刷新，递归测试指定策略组内的节点。",style=info,script-name=NodeScopeRank
